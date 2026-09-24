@@ -50,7 +50,7 @@ await application.save();
 
 if(status === "approved"){
     await User.findByIdAndUpdate(application.user,{
-        role: "roganizer",
+        role: "organizer",
         approvalStatus: "approved"
     });
 }else{

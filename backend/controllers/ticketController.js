@@ -132,3 +132,23 @@ export const validateTicket = async(req,res,next)=>{
         next(error);
     }
 }
+
+export const getMyTickets = async (req, res, next) => {
+    try {
+        const tickets = await Ticket.find({
+            user: req.userId
+        })
+        .populate("concert")
+        .populate("booking");
+
+        res.status(200).json({
+            message: "My tickets fetched successfully",
+            totalTickets: tickets.length,
+            tickets
+        });
+
+    } catch (error) {
+        console.log(error)
+        next(error)
+    }
+};

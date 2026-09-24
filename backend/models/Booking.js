@@ -5,21 +5,21 @@ const bookingSchema = new mongoose.Schema({
     user:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
-        require:true
+        required:true
     },
     concert:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"Concert",
-        require:true
+        required:true
     },
     seats:{
         type:Number,
-        require:true,
-        mim:1
+        required:true,
+        min:1
     },
     totalPrice:{
         type:Number,
-        require:true,
+        required:true,
     },
 
     status:{
