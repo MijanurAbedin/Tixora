@@ -7,6 +7,7 @@ import ticketRoutes from './routes/ticketRoutes.js'
 import organizerRoutes from './routes/organizerRoutes.js'
 import adminRoutes from './routes/adminRoutes.js'
 import userDasboardRoutes from './routes/userDashbordRoutes.js'
+import organizerDasboardRoutes from './routes/organizerDashboardRoutes.js'
 const app = express();
 
 app.use(express.json());
@@ -22,4 +23,7 @@ app.use("/api/tickets",ticketRoutes);
 app.use("/api/organizer",organizerRoutes);
 app.use("/api/admin",adminRoutes);
 app.use("/api/user",userDasboardRoutes);
+app.use("/api/dashboard",organizerDasboardRoutes)
+
+
 export default app;

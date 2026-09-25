@@ -158,7 +158,7 @@ export const getOrganizerBookings = async (req, res, next) => {
 
     const bookings = await Booking.find({
       concert: { $in: concertIds }
-    }).populate("user, -password").populate("concert");
+    }).populate("user", "-password").populate("concert");
 
     res.status(200).json({
       message: "Organizer bookings fetched successfully",

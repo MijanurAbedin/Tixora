@@ -1,5 +1,8 @@
 import OrganizerApplication from "../models/OrganizerApplication.js";
 import User from "../models/User.js";
+
+
+
 export const applyForOrganizer = async (req, res) => {
     try {
         const userId = req.userId;
@@ -92,6 +95,8 @@ if(typeof parsedSocialLinks === "string"){
 
     }
 }
+
+
 
 export const getMyOrganizerApplication = async (req,res)=>{
     try{

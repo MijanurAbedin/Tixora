@@ -4,39 +4,39 @@ const ConcertSchema = new mongoose.Schema({
 
     title:{
         type: String,
-        require:true
+        required:true
     },
     artist:{
         type:String,
-        retuire:true
+        required:true
     },
     description:{
         type:String,
-        require:true
+        required:true
     },
     venue:{
         type:String,
-        require:true 
+        required:true 
     },
     date:{
         type:String,
-        require:true
+        required:true
     },
     time:{
         type:String,
-        require:true
+        required:true
     },
     price:{
         type:Number,
-        require:true
+        required:true
     },
     totalSeats:{
         type:Number,
-        require:true
+        required:true
     },
     availableSeats:{
         type:Number,
-        require:true
+        required:true
     },
     image:{
         type:String
