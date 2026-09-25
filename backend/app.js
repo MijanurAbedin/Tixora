@@ -23,7 +23,7 @@ app.use("/api/tickets",ticketRoutes);
 app.use("/api/organizer",organizerRoutes);
 app.use("/api/admin",adminRoutes);
 app.use("/api/user",userDasboardRoutes);
-app.use("/api/dashboard",organizerDasboardRoutes)
+app.use("/api/organizer",organizerDasboardRoutes)
 
 
 export default app;
