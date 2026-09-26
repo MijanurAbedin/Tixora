@@ -1,5 +1,5 @@
 import Concert from "../models/Concert.js";
-
+import Booking from "../models/Booking.js";
 
 
 export const createConcert = async (req, res) => {
@@ -36,46 +36,174 @@ export const createConcert = async (req, res) => {
 }
 
 
+// export const getAllConcert = async (req, res) => {
+
+
+//     try {
+
+//         const concerts = await Concert.find().sort({ createdAt: -1 });
+
+//         res.status(200).json({
+//             message: "All Concerts successfully fetched",
+//             concerts
+//         })
+
+//     }
+//     catch (error) {
+//         res.status(500).json({
+//             message: "Server error"
+//         })
+
+//     }
+// }
+
+
 export const getAllConcert = async (req, res) => {
-
-
     try {
 
-        const concerts = await Concert.find().sort({ createdAt: -1 });
+        const concertQuery = Concert.find();
 
-        res.status(200).json({
+       
+        if (req.userRole === "superadmin") {
+            concertQuery.populate("organizer", "name email");
+        }
+
+        const concerts = await concertQuery.sort({ createdAt: -1 });
+
+        return res.status(200).json({
             message: "All Concerts successfully fetched",
             concerts
-        })
+        });
 
-    }
-    catch (error) {
-        res.status(500).json({
+    } catch (error) {
+        console.log(error);
+
+        return res.status(500).json({
             message: "Server error"
-        })
-
+        });
     }
-}
+};
+
+
+
+
 
 export const getConcertById = async (req, res) => {
     try {
-        const concert = await Concert.findById(req.params.id);
+        const concertQuery = Concert.findById(req.params.id);
+
+       
+        if (req.userRole === "superadmin") {
+            concertQuery.populate("organizer", "name email");
+        }
+
+        const concert = await concertQuery;
+
         if (!concert) {
             return res.status(404).json({
                 message: "Concert not found"
             });
         }
-        res.status(200).json({
-            message: "Concet feched successfully",
+
+        if (req.userRole === "superadmin") {
+
+            const bookingStats = await Booking.aggregate([
+                {
+                    $match: {
+                        concert: concert._id
+                    }
+                },
+                {
+                    $group: {
+                        _id: null,
+
+                        totalBookings: {
+                            $sum: 1
+                        },
+
+                        confirmedBookings: {
+                            $sum: {
+                                $cond: [
+                                    { $eq: ["$status", "confirmed"] },
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+
+                        pendingBookings: {
+                            $sum: {
+                                $cond: [
+                                    { $eq: ["$status", "pending"] },
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+
+                        cancelledBookings: {
+                            $sum: {
+                                $cond: [
+                                    { $eq: ["$status", "cancelled"] },
+                                    1,
+                                    0
+                                ]
+                            }
+                        },
+
+                        ticketsSold: {
+                            $sum: {
+                                $cond: [
+                                    { $eq: ["$status", "confirmed"] },
+                                    "$seats",
+                                    0
+                                ]
+                            }
+                        },
+
+                        totalRevenue: {
+                            $sum: {
+                                $cond: [
+                                    { $eq: ["$status", "confirmed"] },
+                                    "$totalPrice",
+                                    0
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]);
+
+            return res.status(200).json({
+                message: "Concert fetched successfully",
+                concert,
+                bookingStats: bookingStats[0] || {
+                    totalBookings: 0,
+                    confirmedBookings: 0,
+                    pendingBookings: 0,
+                    cancelledBookings: 0,
+                    ticketsSold: 0,
+                    totalRevenue: 0
+                }
+            });
+        }
+
+        return res.status(200).json({
+            message: "Concert fetched successfully",
             concert
-        })
+        });
+
     } catch (error) {
         console.log(error);
-        res.status(500).json({
+
+        return res.status(500).json({
             message: "Server error"
         });
     }
-}
+};
+
+
+
 
 
 

@@ -4,8 +4,8 @@ import authMiddleware from '../middlewares/auth.js';
 import roleMiddleware from '../middlewares/role.js';
 const router = express.Router();
 
-router.post("/",authMiddleware,roleMiddleware("organizer","superadmin"),createConcert);
-router.get("/",getAllConcert);
+router.post("/create",authMiddleware,roleMiddleware("organizer","superadmin"),createConcert);
+router.get("/allConcert",getAllConcert);
 router.get("/my",authMiddleware,roleMiddleware("organizer"),getMyConcerts);
 router.get("/:id",getConcertById)
 router.put("/:id",roleMiddleware("organizer","superadmin"),updateConcertById);
