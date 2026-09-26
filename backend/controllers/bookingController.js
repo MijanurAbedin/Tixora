@@ -32,11 +32,23 @@ export const createBooking = async (req, res) => {
 
         const totalPrice = concert.price * seats;
 
+        // const commissionRate = 0.01;
+        // const platformCommission = Number(
+        //     (totalPrice * commissionRate).toFixed(2)
+        // );
+        // const organizerEarning = Number(
+        //     (totalPrice - platformCommission).toFixed(2)
+        // );
+
+
         const booking = await Booking.create({
             user: req.userId,
             concert: concert._id,
             seats,
-            totalPrice
+            totalPrice,
+            commissionRate,
+            platformCommission,
+            organizerEarning
         })
         concert.availableSeats -= seats;
         await concert.save();
@@ -149,23 +161,23 @@ export const cancelBooking = async (req, res) => {
 
 
 export const getOrganizerBookings = async (req, res, next) => {
-  try {
-    const concerts = await Concert.find({
-      organizer: req.userId
-    }).select("_id");
+    try {
+        const concerts = await Concert.find({
+            organizer: req.userId
+        }).select("_id");
 
-    const concertIds = concerts.map((concert) => concert._id);
+        const concertIds = concerts.map((concert) => concert._id);
 
-    const bookings = await Booking.find({
-      concert: { $in: concertIds }
-    }).populate("user", "-password").populate("concert");
+        const bookings = await Booking.find({
+            concert: { $in: concertIds }
+        }).populate("user", "-password").populate("concert");
 
-    res.status(200).json({
-      message: "Organizer bookings fetched successfully",
-      bookings
-    });
-  } catch (error) {
-    next(error);
-  }
-}; 
+        res.status(200).json({
+            message: "Organizer bookings fetched successfully",
+            bookings
+        });
+    } catch (error) {
+        next(error);
+    }
+};
 
